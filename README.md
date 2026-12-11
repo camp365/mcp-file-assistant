@@ -66,21 +66,21 @@ npm run dev
 
 ## 배포
 
-### 프론트엔드 (Vercel)
+### 프론트엔드 + 데모 API (Vercel)
 
-MCP File Server는 로컬 디스크에 접근해야 하므로 **API는 로컬(또는 파일 접근 가능한 호스트)** 에서 실행하고, 프론트만 Vercel에 올리는 구성을 권장합니다.
+Vercel 배포본은 `sample-docs`를 읽는 서버리스 API(`/api/*`)를 포함합니다.
+로컬 임의 폴더 접근(MCP)이 필요하면 로컬 서버를 사용하세요.
 
 ```bash
-npx vercel
+npx vercel --prod
 ```
 
-Vercel 프로젝트 Environment Variables에 필요 시:
+Vercel 환경변수:
 
 ```env
-VITE_API_BASE_URL=https://your-api-host.example.com
+OPENAI_API_KEY=sk-...
+OPENAI_MODEL=gpt-5-nano
 ```
-
-로컬 API와 함께 쓰려면 서버 `.env`의 `CLIENT_ORIGIN`에 Vercel URL을 추가하세요.
 
 ### 로컬 일괄 실행 (UI + API)
 
